@@ -2,7 +2,7 @@
   {
     "id": "song-order",
     "type": "order",
-    "title": "Proposed Song Order?",
+    "title": "Song Order",
     "items": [
       {
         "title": "Carol of the Bells",
