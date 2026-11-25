@@ -10,19 +10,23 @@
       },
       {
         "title": "Let It Snow",
-        "details": "Solos — Lead: Ethan, Guitar: Ashton"
+        "details": "Solos — Lead: Ethan, Guitar: Ashton, Electric Bass: Isaac"
       },
       {
         "title": "Jingle Bell Rock",
-        "details": "Lead: Kate S., High: Autumn, Mid: Zoe, Low: Brooke, Piano: Ashton"
+        "details": "Lead: Kate S., High: Autumn, Mid: Zoe, Low: Brooke, Electric Guitar: Ashton, Electric Bass: Isaac"
+      },
+      {
+        "title": "You're a Mean One, Mr. Grinch",
+        "details": "Solos — Lead: Luke, Piano: Ashton, Electric Bass: Isaac"
       },
       {
         "title": "Mele Kalikimaka",
-        "details": "Vocals: Girls, Ukulele: Ashton"
+        "details": "Vocals: Girls, Ukulele: Ashton, Upright Bass: Isaac"
       },
       {
         "title": "White Christmas",
-        "details": "Vocals: Guys, Guitar: Ashton"
+        "details": "Tenor 1: Ashton, Tenor 2: Andrew, Baritone: Ethan & Lincoln, Bass: Luke, Guitar: Ashton, Upright Bass: Isaac"
       },
       {
         "title": "12 Days of Christmas",
@@ -30,11 +34,11 @@
       },
       {
         "title": "Matthew's Begats",
-        "details": "Kids — Vocals: Kids, Guitar: Ashton"
+        "details": "Kids — Vocals: Kids, Guitar: Ashton, Upright Bass: Isaac"
       },
       {
         "title": "Away in a Manger",
-        "details": "Kids — Vocals: Kids, Guitar: Ashton"
+        "details": "Kids — Vocals: Kids, Guitar: Ashton, Bass (TBD): Isaac"
       },
       {
         "title": "O Come, O Come, Emmanuel",
@@ -50,15 +54,15 @@
       },
       {
         "title": "What Child Is This?",
-        "details": "Instrumental: Guitar — Ashton"
+        "details": "Instrumental: Guitar — Ashton, Upright Bass (bowing & plucking) — Isaac"
       },
       {
         "title": "We Three Kings",
-        "details": "Lead: Autumn / Sophie on V3, Harmony: Sophie, Guitar: Ashton"
+        "details": "Lead: Autumn / Sophie on V3, Harmony: Sophie, Guitar: Ashton, Bass (TBD): Isaac"
       },
       {
         "title": "Mary, Did You Know?",
-        "details": "Lead: Brooke, Harmonies: Autumn & Sophie, Guitar: Ashton"
+        "details": "Lead: Brooke, Harmonies: Autumn & Sophie, Guitar: Ashton, Electric Bass: Isaac"
       },
       {
         "title": "Lo, How a Rose E'er Blooming",
@@ -66,11 +70,11 @@
       },
       {
         "title": "Noel",
-        "details": "Solos — Lead: Sophie, Piano: Ashton"
+        "details": "Solos — Lead: Sophie, Piano: Ashton, Upright Bass (bowing): Isaac"
       },
       {
         "title": "Is He Worthy?",
-        "details": "Lead: Ashton, Harmony: Sophie, Vocals: Choir, Piano: Ashton"
+        "details": "Lead: Ashton, Harmony: Sophie, Vocals: Choir, Piano: Ashton, Electric Bass: Isaac"
       },
       {
         "title": "O Holy Night",
@@ -239,7 +243,8 @@
       "High: Autumn",
       "Mid: Zoe",
       "Low: Brooke",
-      "Instrument: Piano (Ashton)"
+      "Instrument: Electric Guitar (Ashton)",
+      "Instrument: Electric Bass (Isaac)"
     ],
     "sections": [
       {
@@ -276,10 +281,14 @@
     "tempoLabel": "Speed:",
     "partLabel": "Part:",
     "sheetMusic": "/songs/white-christmas/white-christmas.pdf",
-    "key": "",
+    "key": "G",
     "lineup": [
-      "Vocals: Guys",
-      "Instrument: Guitar (Ashton)"
+      "Tenor 1: Ashton",
+      "Tenor 2: Andrew",
+      "Baritone: Ethan & Lincoln",
+      "Bass: Luke",
+      "Instrument: Guitar (Ashton)",
+      "Instrument: Upright Bass (Isaac)"
     ],
     "sections": [
       {
@@ -320,7 +329,8 @@
       "Lead: Ashton",
       "Harmony: Sophie",
       "Vocals: Choir",
-      "Instrument: Piano (Ashton)"
+      "Instrument: Piano (Ashton)",
+      "Instrument: Electric Bass (Isaac)"
     ]
   },
   {
@@ -330,7 +340,8 @@
     "lineup": [
       "Lead: Autumn (Sophie on Verse 3)",
       "Harmony: Sophie",
-      "Instrument: Guitar (Ashton)"
+      "Instrument: Guitar (Ashton)",
+      "Instrument: Bass — type TBD (Isaac)"
     ],
     "notes": [
       "V1: Autumn solo → Refrain",
@@ -349,7 +360,8 @@
     "lineup": [
       "Lead: Brooke",
       "Harmonies: Autumn & Sophie",
-      "Instrument: Guitar (Ashton)"
+      "Instrument: Guitar (Ashton)",
+      "Instrument: Electric Bass (Isaac)"
     ],
     "notes": [
       "Bridge: Harmonies enter (Autumn on high harmony, Sophie on low harmony).",
@@ -363,7 +375,8 @@
     "key": "A",
     "lineup": [
       "Vocals: Kids",
-      "Instrument: Guitar (Ashton)"
+      "Instrument: Guitar (Ashton)",
+      "Instrument: Upright Bass (Isaac)"
     ]
   },
   {
@@ -372,16 +385,28 @@
     "key": "D",
     "lineup": [
       "Vocals: Kids",
-      "Instrument: Guitar (Ashton)"
+      "Instrument: Guitar (Ashton)",
+      "Instrument: Bass — type TBD (Isaac)"
     ]
   },
   {
     "title": "Let It Snow",
     "disabled": true,
-    "key": "",
+    "key": "D",
     "lineup": [
       "Lead: Ethan",
-      "Instrument: Guitar (Ashton)"
+      "Instrument: Guitar (Ashton)",
+      "Instrument: Electric Bass (Isaac)"
+    ]
+  },
+  {
+    "title": "You're a Mean One, Mr. Grinch",
+    "disabled": true,
+    "key": "Gm",
+    "lineup": [
+      "Lead: Luke",
+      "Instrument: Piano (Ashton)",
+      "Instrument: Electric Bass (Isaac)"
     ]
   },
   {
@@ -390,7 +415,8 @@
     "key": "",
     "lineup": [
       "Vocals: Girls",
-      "Instrument: Ukulele (Ashton — shares guitar mic)"
+      "Instrument: Ukulele (Ashton — shares guitar mic)",
+      "Instrument: Upright Bass (Isaac)"
     ]
   },
   {
@@ -398,7 +424,8 @@
     "disabled": true,
     "key": "",
     "lineup": [
-      "Instrumental: Guitar (Ashton)"
+      "Instrumental: Guitar (Ashton)",
+      "Instrumental: Upright Bass — bowing & plucking (Isaac)"
     ]
   },
   {
@@ -419,7 +446,8 @@
     "key": "C#",
     "lineup": [
       "Lead: Sophie",
-      "Instrument: Piano (Ashton)"
+      "Instrument: Piano (Ashton)",
+      "Instrument: Upright Bass — bowing (Isaac)"
     ]
   },
   {
@@ -437,13 +465,13 @@
   {
     "title": "Silent Night",
     "disabled": true,
-    "key": "",
+    "key": "Bb",
     "lineup": []
   },
   {
     "title": "O Holy Night",
     "disabled": true,
-    "key": "",
+    "key": "C",
     "lineup": []
   },
   {
