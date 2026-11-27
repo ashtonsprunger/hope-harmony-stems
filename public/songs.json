@@ -3,86 +3,462 @@
     "id": "song-order",
     "type": "order",
     "title": "Song Order",
+    "roster": {
+      "girls": [
+        "Autumn",
+        "Brooke",
+        "Kate O.",
+        "Kate S.",
+        "Sophie",
+        "Zoe"
+      ],
+      "guys": [
+        "Andrew",
+        "Ashton",
+        "Ethan",
+        "Isaac",
+        "Lincoln",
+        "Luke"
+      ]
+    },
     "items": [
       {
+        "type": "talking",
+        "speaker": "Ashton",
+        "text": "Opening prayer"
+      },
+      {
+        "type": "talking",
+        "speaker": "Isaac",
+        "text": "Who we are as a group, what to expect for the night, something about Carol of the Bells"
+      },
+      {
         "title": "Carol of the Bells",
-        "details": "Choir"
+        "details": "Choir",
+        "roles": [
+          {
+            "group": "choir",
+            "role": "Choir"
+          }
+        ]
+      },
+      {
+        "type": "talking",
+        "speaker": "Sophie",
+        "text": "Instrument introduction"
       },
       {
         "title": "Let It Snow",
-        "details": "Solos — Lead: Ethan, Guitar: Ashton, Electric Bass: Isaac"
+        "details": "Solos — Lead: Ethan, Guitar: Ashton, Electric Bass: Isaac",
+        "roles": [
+          {
+            "person": "Ethan",
+            "role": "Solo",
+            "part": "Lead"
+          },
+          {
+            "person": "Ashton",
+            "role": "Acoustic Guitar"
+          },
+          {
+            "person": "Isaac",
+            "role": "Electric Bass"
+          }
+        ]
       },
       {
         "title": "Jingle Bell Rock",
-        "details": "Lead: Kate S., High: Autumn, Mid: Zoe, Low: Brooke, Electric Guitar: Ashton, Electric Bass: Isaac"
+        "details": "Lead: Kate S., High: Autumn, Mid: Zoe, Low: Brooke, Electric Guitar: Ashton, Electric Bass: Isaac",
+        "roles": [
+          {
+            "person": "Kate S.",
+            "role": "Small Group",
+            "part": "Lead"
+          },
+          {
+            "person": "Autumn",
+            "role": "Small Group",
+            "part": "High Harmony"
+          },
+          {
+            "person": "Zoe",
+            "role": "Small Group",
+            "part": "Mid Harmony"
+          },
+          {
+            "person": "Brooke",
+            "role": "Small Group",
+            "part": "Low Harmony"
+          },
+          {
+            "person": "Ashton",
+            "role": "Electric Guitar"
+          },
+          {
+            "person": "Isaac",
+            "role": "Electric Bass"
+          }
+        ]
+      },
+      {
+        "type": "talking",
+        "speaker": "Luke (if he wants to) or Brooke",
+        "speakers": [
+          "Luke",
+          "Brooke"
+        ],
+        "text": "Something about Grinch (story of the girls asking him to do it)"
       },
       {
         "title": "You're a Mean One, Mr. Grinch",
-        "details": "Solos — Lead: Luke, Piano: Ashton, Electric Bass: Isaac"
+        "details": "Solos — Lead: Luke, Piano: Ashton, Electric Bass: Isaac",
+        "roles": [
+          {
+            "person": "Luke",
+            "role": "Solo",
+            "part": "Lead"
+          },
+          {
+            "person": "Ashton",
+            "role": "Piano"
+          },
+          {
+            "person": "Isaac",
+            "role": "Electric Bass"
+          }
+        ]
       },
       {
         "title": "Mele Kalikimaka",
-        "details": "Vocals: Girls, Ukulele: Ashton, Upright Bass: Isaac"
+        "details": "Vocals: Girls, Ukulele: Ashton, Upright Bass: Isaac",
+        "roles": [
+          {
+            "group": "girls",
+            "role": "Small Group",
+            "part": "Girls Vocals"
+          },
+          {
+            "person": "Ashton",
+            "role": "Ukulele"
+          },
+          {
+            "person": "Isaac",
+            "role": "Upright Bass"
+          }
+        ]
       },
       {
         "title": "White Christmas",
-        "details": "Tenor 1: Ashton, Tenor 2: Andrew, Baritone: Ethan & Lincoln, Bass: Luke, Guitar: Ashton, Upright Bass: Isaac"
+        "details": "Tenor 1: Ashton, Tenor 2: Andrew, Baritone: Ethan & Lincoln, Bass: Luke, Guitar: Ashton, Upright Bass: Isaac",
+        "roles": [
+          {
+            "person": "Ashton",
+            "role": "Small Group",
+            "part": "Tenor 1"
+          },
+          {
+            "person": "Andrew",
+            "role": "Small Group",
+            "part": "Tenor 2"
+          },
+          {
+            "person": "Ethan",
+            "role": "Small Group",
+            "part": "Baritone"
+          },
+          {
+            "person": "Lincoln",
+            "role": "Small Group",
+            "part": "Baritone"
+          },
+          {
+            "person": "Luke",
+            "role": "Small Group",
+            "part": "Bass"
+          },
+          {
+            "person": "Ashton",
+            "role": "Acoustic Guitar"
+          },
+          {
+            "person": "Isaac",
+            "role": "Upright Bass"
+          }
+        ]
+      },
+      {
+        "type": "talking",
+        "speaker": "Ashton",
+        "text": "Something quick about 12 Days of Christmas"
       },
       {
         "title": "12 Days of Christmas",
-        "details": "Choir"
+        "details": "Choir",
+        "roles": [
+          {
+            "group": "choir",
+            "role": "Choir"
+          }
+        ]
+      },
+      {
+        "type": "talking",
+        "speaker": "Brooke",
+        "text": "Explain how we got all these kids and a little bit about Matthew's Begats"
       },
       {
         "title": "Matthew's Begats",
-        "details": "Kids — Vocals: Kids, Guitar: Ashton, Upright Bass: Isaac"
+        "details": "Kids — Vocals: Kids, Guitar: Ashton, Upright Bass: Isaac",
+        "roles": [
+          {
+            "person": "Ashton",
+            "role": "Acoustic Guitar"
+          },
+          {
+            "person": "Isaac",
+            "role": "Upright Bass"
+          }
+        ]
       },
       {
         "title": "Away in a Manger",
-        "details": "Kids — Vocals: Kids, Guitar: Ashton, Bass (TBD): Isaac"
+        "details": "Kids — Vocals: Kids, Guitar: Ashton, Bass (TBD): Isaac",
+        "roles": [
+          {
+            "person": "Ashton",
+            "role": "Acoustic Guitar"
+          },
+          {
+            "person": "Isaac",
+            "role": "Bass (TBD)"
+          }
+        ]
+      },
+      {
+        "type": "talking",
+        "speaker": "Sophie",
+        "text": "Introduction of individual members & who sings what part, and moving toward more classic, true-meaning-of-Christmas songs for the rest of the night"
       },
       {
         "title": "O Come, O Come, Emmanuel",
-        "details": "Choir"
+        "details": "Choir",
+        "roles": [
+          {
+            "group": "choir",
+            "role": "Choir"
+          }
+        ]
       },
       {
         "title": "God Rest Ye Merry, Gentlemen",
-        "details": "Choir"
+        "details": "Choir",
+        "roles": [
+          {
+            "group": "choir",
+            "role": "Choir"
+          }
+        ]
       },
       {
         "title": "Go, Tell It on the Mountain",
-        "details": "Choir"
+        "details": "Choir",
+        "roles": [
+          {
+            "group": "choir",
+            "role": "Choir"
+          }
+        ]
       },
       {
         "title": "What Child Is This?",
-        "details": "Instrumental: Guitar — Ashton, Upright Bass (bowing & plucking) — Isaac"
+        "details": "Instrumental: Guitar — Ashton, Upright Bass (bowing & plucking) — Isaac",
+        "roles": [
+          {
+            "person": "Ashton",
+            "role": "Acoustic Guitar",
+            "part": "Instrumental"
+          },
+          {
+            "person": "Isaac",
+            "role": "Upright Bass",
+            "part": "Bowing & Plucking"
+          }
+        ]
+      },
+      {
+        "type": "talking",
+        "speaker": "Autumn",
+        "text": "Behind-the-scenes info about how we come up with our non-choir songs in general, and about We Three Kings"
       },
       {
         "title": "We Three Kings",
-        "details": "Lead: Autumn / Sophie on V3, Harmony: Sophie, Guitar: Ashton, Bass (TBD): Isaac"
+        "details": "Lead: Autumn / Sophie on V3, Harmony: Sophie, Guitar: Ashton, Bass (TBD): Isaac",
+        "roles": [
+          {
+            "person": "Autumn",
+            "role": "Small Group",
+            "part": "Lead"
+          },
+          {
+            "person": "Sophie",
+            "role": "Small Group",
+            "part": "Harmony / Lead on V3"
+          },
+          {
+            "person": "Ashton",
+            "role": "Acoustic Guitar"
+          },
+          {
+            "person": "Isaac",
+            "role": "Bass (TBD)"
+          }
+        ]
       },
       {
         "title": "Mary, Did You Know?",
-        "details": "Lead: Brooke, Harmonies: Autumn & Sophie, Guitar: Ashton, Electric Bass: Isaac"
+        "details": "Lead: Brooke, Harmonies: Autumn & Sophie, Guitar: Ashton, Electric Bass: Isaac",
+        "roles": [
+          {
+            "person": "Brooke",
+            "role": "Small Group",
+            "part": "Lead"
+          },
+          {
+            "person": "Autumn",
+            "role": "Small Group",
+            "part": "Harmony"
+          },
+          {
+            "person": "Sophie",
+            "role": "Small Group",
+            "part": "Harmony"
+          },
+          {
+            "person": "Ashton",
+            "role": "Acoustic Guitar"
+          },
+          {
+            "person": "Isaac",
+            "role": "Electric Bass"
+          }
+        ]
+      },
+      {
+        "type": "talking",
+        "speaker": "Autumn",
+        "text": "Something quick about the quartet"
       },
       {
         "title": "Lo, How a Rose E'er Blooming",
-        "details": "Quartet SATB — Soprano: Autumn, Alto: Brooke, Tenor: Ashton, Bass: Isaac"
+        "details": "Quartet SATB — Soprano: Autumn, Alto: Brooke, Tenor: Ashton, Bass: Isaac",
+        "roles": [
+          {
+            "person": "Autumn",
+            "role": "Small Group",
+            "part": "Quartet — Soprano"
+          },
+          {
+            "person": "Brooke",
+            "role": "Small Group",
+            "part": "Quartet — Alto"
+          },
+          {
+            "person": "Ashton",
+            "role": "Small Group",
+            "part": "Quartet — Tenor"
+          },
+          {
+            "person": "Isaac",
+            "role": "Small Group",
+            "part": "Quartet — Bass"
+          }
+        ]
+      },
+      {
+        "type": "talking",
+        "speaker": "Sophie (optional)",
+        "speakers": [
+          "Sophie"
+        ],
+        "text": "Introduction / info about solo if she wants"
       },
       {
         "title": "Noel",
-        "details": "Solos — Lead: Sophie, Piano: Ashton, Upright Bass (bowing): Isaac"
+        "details": "Solos — Lead: Sophie, Piano: Ashton, Upright Bass (bowing): Isaac",
+        "roles": [
+          {
+            "person": "Sophie",
+            "role": "Solo",
+            "part": "Lead"
+          },
+          {
+            "person": "Ashton",
+            "role": "Piano"
+          },
+          {
+            "person": "Isaac",
+            "role": "Upright Bass",
+            "part": "Bowing"
+          }
+        ]
       },
       {
         "title": "Is He Worthy?",
-        "details": "Lead: Ashton, Harmony: Sophie, Vocals: Choir, Piano: Ashton, Electric Bass: Isaac"
+        "details": "Lead: Ashton, Harmony: Sophie, Vocals: Choir, Piano: Ashton, Electric Bass: Isaac",
+        "roles": [
+          {
+            "person": "Ashton",
+            "role": "Solo",
+            "part": "Lead"
+          },
+          {
+            "person": "Sophie",
+            "role": "Small Group",
+            "part": "Harmony"
+          },
+          {
+            "group": "choir",
+            "exclude": [
+              "Ashton",
+              "Sophie",
+              "Isaac"
+            ],
+            "role": "Choir"
+          },
+          {
+            "person": "Ashton",
+            "role": "Piano"
+          },
+          {
+            "person": "Isaac",
+            "role": "Electric Bass"
+          }
+        ]
       },
       {
         "title": "O Holy Night",
-        "details": "Choir"
+        "details": "Choir",
+        "roles": [
+          {
+            "group": "choir",
+            "role": "Choir"
+          }
+        ]
+      },
+      {
+        "type": "talking",
+        "speaker": "Brooke",
+        "text": "Closing, thanks, offering info, talk about survey, and invite people to sing the last song"
       },
       {
         "title": "Silent Night",
-        "details": "Choir"
+        "details": "Choir",
+        "roles": [
+          {
+            "group": "choir",
+            "role": "Choir"
+          }
+        ]
       }
     ]
   },

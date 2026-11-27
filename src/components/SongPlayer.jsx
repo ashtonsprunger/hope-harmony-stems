@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { StickyNote, Info, Music, Users, ArrowRight, ExternalLink, X } from 'lucide-react';
+import { StickyNote, Info, Music, Users, ArrowRight, ExternalLink, X, Mic, MessageSquare } from 'lucide-react';
 import FocusSelector from './FocusSelector';
 import Mixer from './Mixer';
 import PlaybackBar from './PlaybackBar';
@@ -447,8 +447,43 @@ function parseOrderLineup(raw) {
   return [];
 }
 
+function isTalkingOrderEntry(entry) {
+  if (!entry || typeof entry !== 'object') return false;
+  const t = typeof entry.type === 'string' ? entry.type.trim().toLowerCase() : '';
+  return t === 'talking' || t === 'talk' || t === 'speaking' || t === 'speech' || t === 'mc' || t === 'transition';
+}
+
 function SongOrderView({ song, songs = [], onSelectSong }) {
   const [infoModalSong, setInfoModalSong] = useState(null);
+  const talkingStorageKey = `hh_order_show_talking_${song?.id || 'song-order'}`;
+  const [showTalking, setShowTalking] = useState(() => {
+    try {
+      const saved = localStorage.getItem(talkingStorageKey);
+      if (saved !== null) return saved === 'true';
+    } catch (e) {}
+    return true;
+  });
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(talkingStorageKey);
+      if (saved !== null) {
+        setShowTalking(saved === 'true');
+        return;
+      }
+    } catch (e) {}
+    setShowTalking(true);
+  }, [talkingStorageKey]);
+
+  const handleToggleTalking = () => {
+    setShowTalking((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem(talkingStorageKey, String(next));
+      } catch (e) {}
+      return next;
+    });
+  };
 
   useEffect(() => {
     if (!infoModalSong) return;
@@ -476,8 +511,28 @@ function SongOrderView({ song, songs = [], onSelectSong }) {
         .replace(/[^a-z0-9]+/g, ' ')
         .trim();
 
+    let songNumber = 0;
+
     return (Array.isArray(rawItems) ? rawItems : []).map((entry, idx) => {
       const isObj = entry && typeof entry === 'object';
+
+      if (isTalkingOrderEntry(entry)) {
+        const speaker = typeof entry.speaker === 'string' ? entry.speaker.trim() : '';
+        const text =
+          (typeof entry.text === 'string' && entry.text.trim()) ||
+          (typeof entry.title === 'string' && entry.title.trim()) ||
+          (typeof entry.note === 'string' && entry.note.trim()) ||
+          '';
+
+        return {
+          kind: 'talking',
+          id: `talk-${idx}`,
+          speaker,
+          text,
+        };
+      }
+
+      songNumber += 1;
       const rawTitle = isObj ? entry.title || entry.name || '' : String(entry || '');
       const cleanTitle = rawTitle.trim();
       const normCleanTitle = normalizeTitle(cleanTitle);
@@ -494,7 +549,7 @@ function SongOrderView({ song, songs = [], onSelectSong }) {
           return normCleanTitle && sNorm === normCleanTitle;
         });
 
-      const title = cleanTitle || matched?.title || matched?.name || `Song ${idx + 1}`;
+      const title = cleanTitle || matched?.title || matched?.name || `Song ${songNumber}`;
       const key =
         (isObj && typeof entry.key === 'string' && entry.key.trim()) ||
         (typeof matched?.key === 'string' ? matched.key.trim() : '');
@@ -532,7 +587,9 @@ function SongOrderView({ song, songs = [], onSelectSong }) {
       );
 
       return {
-        number: idx + 1,
+        kind: 'song',
+        id: `song-${songNumber}`,
+        number: songNumber,
         title,
         details,
         key,
@@ -554,119 +611,208 @@ function SongOrderView({ song, songs = [], onSelectSong }) {
     });
   }, [rawItems, songs]);
 
+  const hasTalking = React.useMemo(
+    () => orderEntries.some((item) => item.kind === 'talking'),
+    [orderEntries]
+  );
+
+  const displayGroups = React.useMemo(() => {
+    const visible = showTalking
+      ? orderEntries
+      : orderEntries.filter((item) => item.kind === 'song');
+
+    const groups = [];
+    for (const entry of visible) {
+      const last = groups[groups.length - 1];
+      if (last && last.kind === entry.kind) {
+        last.items.push(entry);
+      } else {
+        groups.push({ kind: entry.kind, key: entry.id, items: [entry] });
+      }
+    }
+    return groups;
+  }, [orderEntries, showTalking]);
+
   const modalSongKey = infoModalSong?.key || '';
   const modalLineup = infoModalSong?.lineup || [];
   const modalNotes = infoModalSong?.notes || [];
 
+  const renderSongOrderRow = (item) => {
+    const infoButton = item.hasInfo ? (
+      <button
+        type="button"
+        onClick={(e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          setInfoModalSong(item.infoTarget);
+        }}
+        title={`View info for ${item.title}`}
+        aria-label={`View info for ${item.title}`}
+        className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-blue-100 dark:hover:bg-blue-500/20 text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors flex items-center justify-center shrink-0 cursor-pointer"
+      >
+        <Info className="w-4 h-4" />
+      </button>
+    ) : null;
+
+    const rowContent = (
+      <>
+        <div className="flex items-center gap-3 sm:gap-3.5 min-w-0 flex-1">
+          <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono text-xs sm:text-sm font-bold flex items-center justify-center shrink-0">
+            {item.number}
+          </span>
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center gap-2 flex-wrap">
+              <span
+                className={`text-sm sm:text-base font-bold text-slate-900 dark:text-white ${
+                  item.isPlayable || item.isLink
+                    ? 'group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors'
+                    : ''
+                }`}
+              >
+                {item.title}
+              </span>
+              {item.key && (
+                <span className="text-[11px] px-2 py-0.5 rounded-md bg-blue-50 dark:bg-blue-500/15 text-blue-700 dark:text-blue-300 font-mono font-semibold border border-blue-200/60 dark:border-blue-500/30 shrink-0">
+                  {item.key}
+                </span>
+              )}
+            </div>
+            {item.details && (
+              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-snug mt-0.5">
+                {item.details}
+              </p>
+            )}
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2 shrink-0">
+          {infoButton}
+          {item.isLink && (
+            <div className="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-500/15 text-blue-600 dark:text-blue-400 group-hover:bg-blue-600 group-hover:text-white transition-colors flex items-center justify-center shrink-0">
+              <ExternalLink className="w-4 h-4" />
+            </div>
+          )}
+          {item.isPlayable && (
+            <div className="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-500/15 text-blue-600 dark:text-blue-400 group-hover:bg-blue-600 group-hover:text-white transition-colors flex items-center justify-center shrink-0">
+              <ArrowRight className="w-4 h-4" />
+            </div>
+          )}
+        </div>
+      </>
+    );
+
+    if (item.isLink && item.matched?.url) {
+      return (
+        <a
+          key={item.id}
+          href={item.matched.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group px-4 py-3 sm:px-5 sm:py-3.5 bg-white dark:bg-slate-900 hover:bg-blue-50/40 dark:hover:bg-slate-800/80 transition-colors cursor-pointer flex items-center justify-between gap-3"
+        >
+          {rowContent}
+        </a>
+      );
+    }
+
+    if (item.isPlayable && item.matched && onSelectSong) {
+      return (
+        <div
+          key={item.id}
+          onClick={() => onSelectSong(item.matched)}
+          className="group px-4 py-3 sm:px-5 sm:py-3.5 bg-white dark:bg-slate-900 hover:bg-blue-50/40 dark:hover:bg-slate-800/80 transition-colors cursor-pointer flex items-center justify-between gap-3"
+        >
+          {rowContent}
+        </div>
+      );
+    }
+
+    return (
+      <div
+        key={item.id}
+        className="px-4 py-3 sm:px-5 sm:py-3.5 bg-white dark:bg-slate-900 flex items-center justify-between gap-3"
+      >
+        {rowContent}
+      </div>
+    );
+  };
+
   return (
     <div className="max-w-4xl mx-auto px-4 py-4 sm:py-6 sm:px-6">
-      <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-sm overflow-hidden divide-y divide-slate-200/60 dark:divide-slate-800/80">
-        {orderEntries.length === 0 ? (
-          <div className="px-4 py-12 text-center text-sm text-slate-500 dark:text-slate-400">
-            No songs in this song order.
-          </div>
-        ) : (
-          orderEntries.map((item) => {
-            const infoButton = item.hasInfo ? (
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  setInfoModalSong(item.infoTarget);
-                }}
-                title={`View info for ${item.title}`}
-                aria-label={`View info for ${item.title}`}
-                className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-blue-100 dark:hover:bg-blue-500/20 text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors flex items-center justify-center shrink-0 cursor-pointer"
-              >
-                <Info className="w-4 h-4" />
-              </button>
-            ) : null;
+      {hasTalking && (
+        <div className="flex items-center justify-end mb-3.5 sm:mb-4">
+          <button
+            type="button"
+            role="switch"
+            aria-checked={showTalking}
+            onClick={handleToggleTalking}
+            className="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 shadow-sm text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 transition-colors cursor-pointer select-none"
+          >
+            <MessageSquare
+              className={`w-4 h-4 transition-colors ${
+                showTalking ? 'text-amber-600 dark:text-amber-400' : 'text-slate-400 dark:text-slate-500'
+              }`}
+            />
+            <span>Show Talking</span>
+            <span
+              className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors ${
+                showTalking ? 'bg-amber-500 dark:bg-amber-500' : 'bg-slate-300 dark:bg-slate-700'
+              }`}
+            >
+              <span
+                className={`inline-block h-3.5 w-3.5 rounded-full bg-white shadow-sm transition-transform ${
+                  showTalking ? 'translate-x-[18px]' : 'translate-x-[3px]'
+                }`}
+              />
+            </span>
+          </button>
+        </div>
+      )}
 
-            const rowContent = (
-              <>
-                <div className="flex items-center gap-3 sm:gap-3.5 min-w-0 flex-1">
-                  <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono text-xs sm:text-sm font-bold flex items-center justify-center shrink-0">
-                    {item.number}
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <span
-                        className={`text-sm sm:text-base font-bold text-slate-900 dark:text-white ${
-                          item.isPlayable || item.isLink
-                            ? 'group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors'
-                            : ''
-                        }`}
-                      >
-                        {item.title}
-                      </span>
-                      {item.key && (
-                        <span className="text-[11px] px-2 py-0.5 rounded-md bg-blue-50 dark:bg-blue-500/15 text-blue-700 dark:text-blue-300 font-mono font-semibold border border-blue-200/60 dark:border-blue-500/30 shrink-0">
-                          {item.key}
-                        </span>
-                      )}
-                    </div>
-                    {item.details && (
-                      <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-snug mt-0.5">
-                        {item.details}
-                      </p>
-                    )}
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-2 shrink-0">
-                  {infoButton}
-                  {item.isLink && (
-                    <div className="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-500/15 text-blue-600 dark:text-blue-400 group-hover:bg-blue-600 group-hover:text-white transition-colors flex items-center justify-center shrink-0">
-                      <ExternalLink className="w-4 h-4" />
-                    </div>
-                  )}
-                  {item.isPlayable && (
-                    <div className="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-500/15 text-blue-600 dark:text-blue-400 group-hover:bg-blue-600 group-hover:text-white transition-colors flex items-center justify-center shrink-0">
-                      <ArrowRight className="w-4 h-4" />
-                    </div>
-                  )}
-                </div>
-              </>
-            );
-
-            if (item.isLink && item.matched?.url) {
-              return (
-                <a
-                  key={item.number}
-                  href={item.matched.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group px-4 py-3 sm:px-5 sm:py-3.5 bg-white dark:bg-slate-900 hover:bg-blue-50/40 dark:hover:bg-slate-800/80 transition-colors cursor-pointer flex items-center justify-between gap-3"
-                >
-                  {rowContent}
-                </a>
-              );
-            }
-
-            if (item.isPlayable && item.matched && onSelectSong) {
+      {displayGroups.length === 0 ? (
+        <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-sm px-4 py-12 text-center text-sm text-slate-500 dark:text-slate-400">
+          No songs in this song order.
+        </div>
+      ) : (
+        <div className="space-y-3.5 sm:space-y-4">
+          {displayGroups.map((group) => {
+            if (group.kind === 'talking') {
               return (
                 <div
-                  key={item.number}
-                  onClick={() => onSelectSong(item.matched)}
-                  className="group px-4 py-3 sm:px-5 sm:py-3.5 bg-white dark:bg-slate-900 hover:bg-blue-50/40 dark:hover:bg-slate-800/80 transition-colors cursor-pointer flex items-center justify-between gap-3"
+                  key={group.key}
+                  className="ml-2 sm:ml-3 pl-3.5 sm:pl-4 py-1.5 border-l-[3px] border-amber-500 dark:border-amber-400 space-y-2.5"
                 >
-                  {rowContent}
+                  {group.items.map((talk) => (
+                    <div
+                      key={talk.id}
+                      className="flex items-start gap-2.5"
+                    >
+                      <Mic className="w-4 h-4 sm:w-[18px] sm:h-[18px] mt-1 text-amber-600 dark:text-amber-400 shrink-0" />
+                      <p className="text-sm sm:text-base leading-snug text-slate-800 dark:text-slate-100 font-medium">
+                        {talk.speaker && (
+                          <span className="inline-flex items-center px-2 py-0.5 mr-2 rounded-md bg-amber-100 dark:bg-amber-500/20 text-amber-900 dark:text-amber-200 font-bold text-xs sm:text-sm align-baseline">
+                            {talk.speaker}
+                          </span>
+                        )}
+                        {talk.text && <span>{talk.text}</span>}
+                      </p>
+                    </div>
+                  ))}
                 </div>
               );
             }
 
             return (
               <div
-                key={item.number}
-                className="px-4 py-3 sm:px-5 sm:py-3.5 bg-white dark:bg-slate-900 flex items-center justify-between gap-3"
+                key={group.key}
+                className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-sm overflow-hidden divide-y divide-slate-200/60 dark:divide-slate-800/80"
               >
-                {rowContent}
+                {group.items.map(renderSongOrderRow)}
               </div>
             );
-          })
-        )}
-      </div>
+          })}
+        </div>
+      )}
 
       {/* Song Info Modal */}
       {infoModalSong && (
