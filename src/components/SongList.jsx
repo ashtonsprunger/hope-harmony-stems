@@ -51,9 +51,9 @@ export default function SongList({ songs, onSelectSong }) {
   const [groupBy, setGroupBy] = useState(() => {
     try {
       const saved = localStorage.getItem('hh_practice_group_by');
-      return saved === 'role' ? 'role' : 'order';
+      return saved === 'order' ? 'order' : 'role';
     } catch (e) {
-      return 'order';
+      return 'role';
     }
   });
 
@@ -560,25 +560,13 @@ export default function SongList({ songs, onSelectSong }) {
             )}
           </div>
 
-          {/* Grouping Toggle: Song Order vs By Role (shown when a person is selected) */}
+          {/* Grouping Toggle: By Role vs Song Order (shown when a person is selected) */}
           {activePerson && (
             <div
               role="group"
               aria-label="Group practice items by"
               className="grid grid-cols-2 md:inline-flex items-center p-1 rounded-xl bg-slate-200/70 dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80 w-full md:w-auto shrink-0"
             >
-              <button
-                type="button"
-                onClick={() => handleSelectGroupBy('order')}
-                className={`inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap ${
-                  groupBy === 'order'
-                    ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-sm'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
-                }`}
-              >
-                <ListOrdered className="w-3.5 h-3.5 shrink-0" />
-                <span>Song Order</span>
-              </button>
               <button
                 type="button"
                 onClick={() => handleSelectGroupBy('role')}
@@ -590,6 +578,18 @@ export default function SongList({ songs, onSelectSong }) {
               >
                 <Layers className="w-3.5 h-3.5 shrink-0" />
                 <span>By Role</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => handleSelectGroupBy('order')}
+                className={`inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap ${
+                  groupBy === 'order'
+                    ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-sm'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                }`}
+              >
+                <ListOrdered className="w-3.5 h-3.5 shrink-0" />
+                <span>Song Order</span>
               </button>
             </div>
           )}
