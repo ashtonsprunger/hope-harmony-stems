@@ -222,7 +222,7 @@
       },
       {
         "title": "Away in a Manger",
-        "details": "Kids — Vocals: Kids, Guitar: Ashton, Bass (TBD): Isaac",
+        "details": "Kids — Vocals: Kids, Guitar: Ashton, Upright Bass: Isaac",
         "roles": [
           {
             "person": "Ashton",
@@ -230,7 +230,7 @@
           },
           {
             "person": "Isaac",
-            "role": "Bass (TBD)"
+            "role": "Upright Bass"
           }
         ]
       },
@@ -292,7 +292,7 @@
       },
       {
         "title": "We Three Kings",
-        "details": "Lead: Autumn / Sophie on V3, Harmony: Sophie, Guitar: Ashton, Bass (TBD): Isaac",
+        "details": "Lead: Autumn / Sophie on V3, Harmony: Sophie, Guitar: Ashton, Upright Bass: Isaac",
         "roles": [
           {
             "person": "Autumn",
@@ -310,7 +310,7 @@
           },
           {
             "person": "Isaac",
-            "role": "Bass (TBD)"
+            "role": "Upright Bass"
           }
         ]
       },
@@ -717,7 +717,7 @@
       "Lead: Autumn (Sophie on Verse 3)",
       "Harmony: Sophie",
       "Instrument: Guitar (Ashton)",
-      "Instrument: Bass — type TBD (Isaac)"
+      "Instrument: Upright Bass (Isaac)"
     ],
     "notes": [
       "V1: Autumn solo → Refrain",
@@ -762,7 +762,7 @@
     "lineup": [
       "Vocals: Kids",
       "Instrument: Guitar (Ashton)",
-      "Instrument: Bass — type TBD (Isaac)"
+      "Instrument: Upright Bass (Isaac)"
     ]
   },
   {
